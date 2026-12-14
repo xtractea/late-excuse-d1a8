@@ -12,12 +12,14 @@ def excuse() -> str:
     )
 
 
-def main() -> None:
+def main(cap: int = 160) -> None:
     import os
 
+    text = excuse()
+    assert len(text) <= cap, f"settlement text {len(text)} chars exceeds {cap}"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(excuse() + "\n")
+        fh.write(text + "\n")
 
 
 if __name__ == "__main__":
